@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Русская рыбалка 4 - База точек клёва</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎣 Русская рыбалка 4</h1>
+            <p>База знаний: точки клёва, трофеи, снасти</p>
+        </header>
+
+        <div class="main-panel">
+            <!-- Боковая панель с водоёмами -->
+            <aside class="waterbodies-panel">
+                <h2>Водоёмы</h2>
+                <div id="waterbodies-list" class="waterbodies-list"></div>
+            </aside>
+
+            <!-- Центральная панель с точками -->
+            <section class="spots-panel">
+                <div id="spots-header">
+                    <h2 id="current-waterbody">Выберите водоём</h2>
+                    <button id="add-spot-btn" class="btn-add" disabled>➕ Добавить точку</button>
+                </div>
+                <div id="spots-list" class="spots-list"></div>
+            </section>
+        </div>
+
+        <!-- Модальное окно добавления точки -->
+        <div id="spot-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Новая точка клёва</h3>
+                <form id="spot-form" enctype="multipart/form-data">
+                    <input type="hidden" id="waterbody-id" name="waterbody_id">
+                    
+                    <label>Название точки *</label>
+                    <input type="text" id="spot-name" name="name" required>
+
+                    <label>Координаты (X:Y)</label>
+                    <input type="text" id="coordinates" name="coordinates" placeholder="Например: 12:34">
+
+                    <label>Наживка</label>
+                    <input type="text" id="bait" name="bait" placeholder="Червь, опарыш, кукуруза...">
+
+                    <label>Прикорм</label>
+                    <input type="text" id="groundbait" name="groundbait" placeholder="Универсальный, карасевый...">
+
+                    <label>Тип удилища *</label>
+                    <select id="rod-type" name="rod_type" required>
+                        <option value="">-- Выберите --</option>
+                        <option value="Маховое">Маховое</option>
+                        <option value="Донное">Донное</option>
+                        <option value="Фидер">Фидер</option>
+                        <option value="Спиннинг">Спиннинг</option>
+                        <option value="Поплавочное">Поплавочное (телескоп)</option>
+                    </select>
+
+                    <div id="rod-specifics-group" style="display:none;">
+                        <label>Дополнительные параметры снасти</label>
+                        <input type="text" id="rod-specifics" name="rod_specifics" placeholder="Глубина спуска (м) / Клипса (м) / Длина поводка...">
+                    </div>
+
+                    <label>Вес трофея (кг, если есть)</label>
+                    <input type="number" step="0.01" id="trophy-weight" name="trophy_weight" placeholder="Например: 5.2">
+
+                    <label>Фото места / трофея</label>
+                    <input type="file" id="spot-photo" name="photo" accept="image/*">
+
+                    <button type="submit" class="btn-submit">Сохранить точку</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
